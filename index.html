@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyeonjeong Jeong</title>
+<meta name="description" content="Hyeonjeong Jeong. 숙명여자대학교에서 차량 군집주행 제어를 연구하는 대학원 연구원입니다.">
+<link rel="canonical" href="https://jeongxhj.github.io/">
+<link rel="alternate" hreflang="ko" href="https://jeongxhj.github.io/">
+<link rel="alternate" hreflang="en" href="https://jeongxhj.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://jeongxhj.github.io/">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!--
+  한국어 페이지입니다. 영어 페이지는 en/index.html 이고, 내용을 고칠 때는 두 파일을 함께 고치세요.
+  1. 화면에서 노란색으로 보이는 곳이 아직 채워야 할 곳입니다.
+  2. 파일에서 TODO 를 검색해 내용을 바꾸고, 감싸고 있는 <span class="todo"> 와 </span> 를 지우세요.
+  3. 색과 모양은 assets/css/main.css 에서 고칩니다 (두 언어 공용).
+-->
+
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+
+<!-- ==================== 메뉴 ==================== -->
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#top">Hyeonjeong Jeong</a>
+    <nav class="menu" aria-label="섹션">
+      <a href="#about">소개</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#experience">경력</a>
+      <a href="#publications">논문</a>
+      <a href="#education">학력</a>
+      <a class="only-wide" href="#cv">CV</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어">
+      <a href="./" hreflang="ko" class="active" aria-current="true">KO</a>
+      <a href="en/" hreflang="en" lang="en">EN</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ==================== 첫 화면: 이름, 한 줄 소개, 링크, 사진 ==================== -->
+<div class="wrap hero">
+  <div>
+    <h1>Hyeonjeong Jeong</h1>
+    <p class="lead">앞차가 속도를 올리거나 줄여도 줄지어 달리는 자율주행차들이 흔들리지 않게 하는 방법을 연구합니다.</p>
+    <p class="role">숙명여자대학교 전기공학과 대학원 연구원</p>
+    <div class="links">
+      <a href="mailto:jeongxhj@gmail.com">이메일</a>
+      <a href="https://github.com/jeongxhj">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=gMxK8mYAAAAJ&hl=ko">Google Scholar</a>
+      <a href="files/CV.pdf">CV</a>
+    </div>
+  </div>
+  <!-- 사진: images 폴더에 profile.jpg 를 넣으면 자동으로 나타납니다 (세로 4:5 비율 권장) -->
+  <div class="photo">
+    <img src="images/profile.jpg" alt="Hyeonjeong Jeong 프로필 사진"
+         onerror="this.outerHTML='&lt;span class=todo&gt;TODO&lt;br&gt;images/profile.jpg&lt;/span&gt;'">
+  </div>
+</div>
+
+<!-- ==================== 군집주행 그림 (빼고 싶으면 이 figure 전체와 맨 아래 script 를 지우세요) ==================== -->
+<figure class="wrap platoon">
+  <div class="platoon-head">
+    <h2>더 많은 앞차의 정보를 쓸수록 뒤쪽의 오차가 줄어듭니다</h2>
+    <fieldset class="pick" aria-label="각 차량이 정보를 받는 앞차의 수">
+      <span>앞차</span>
+      <button type="button" data-m="1">1</button>
+      <button type="button" data-m="2">2</button>
+      <button type="button" data-m="3">3</button>
+      <span>대의 정보를 사용</span>
+    </fieldset>
+  </div>
+  <div id="plot"></div>
+  <figcaption>
+    <output id="readout"></output>
+    막대는 각 차량의 추종 오차 크기(L<sub>2</sub> 노름)를 1번 차 대비로 나타낸 것으로, 동일한 차량 10대를 브라우저에서 직접 시뮬레이션한 결과입니다. 차량을 선택하면 어느 차의 정보를 쓰는지 볼 수 있습니다.
+  </figcaption>
+</figure>
+
+<!-- ==================== About ==================== -->
+<section class="wrap section" id="about">
+  <h2>소개</h2>
+  <div>
+    <p>차량들이 간격을 좁혀 군집으로 달리면, 앞쪽에서 생긴 작은 오차가 뒤차로 전달되면서 점점 커질 수 있습니다. 저는 이 오차가 커지지 않고 줄어들려면 각 차량이 다른 차량에 대해 무엇을 알아야 하는지를 연구합니다.</p>
+    <p>주로 수동성(passivity) 이론을 사용하며, 이 이론으로 얻은 보장은 차량 대수와 무관하게 성립합니다. 결과는 시뮬레이션으로 확인하고 있고, 1/10 스케일 차량 실험을 준비하고 있습니다.</p>
+    <p class="skills">Python, ROS 2, Linux, LaTeX, <span class="todo">TODO 그 밖의 도구</span></p>
+  </div>
+</section>
+
+<!-- ==================== Projects ====================
+     프로젝트를 추가하려면 <article class="item project"> 부터 </article> 까지 복사해서 붙이고 번호를 바꾸세요. -->
+<section class="wrap section" id="projects">
+  <h2>프로젝트</h2>
+  <div>
+
+    <article class="item project">
+      <div class="num">01</div>
+      <div>
+        <h3>여러 선행 차량 정보를 이용한 오차 감쇠</h3>
+        <p>각 차량이 앞선 <i>m</i>대의 정보를 사용하면 모든 후속 차량의 추종 오차가 첫 번째 차량 오차의 1/<i>m</i> 이내로 유지됨을 증명했습니다. 이전 결과는 앞차 1대, 2대, 3대인 경우만 다뤘지만, 이번 결과는 임의의 <i>m</i>에 대해 성립합니다.</p>
+        <p class="meta">수동성 이론, Python 시뮬레이션. <a href="https://doi.org/10.1007/s12555-026-00226-z">논문 보기</a></p>
+      </div>
+    </article>
+
+    <article class="item project">
+      <div class="num">02</div>
+      <div>
+        <h3>1/10 스케일 군집주행 테스트베드</h3>
+        <p>이론을 실제 하드웨어에서 검증하기 위해, 오픈소스 ForzaETH 레이스 스택을 수정해 소형 자율주행차들이 군집으로 서로를 따라가도록 만들고 있습니다. 진행 중입니다.</p>
+        <p class="meta">ROS 2 Humble, Jetson Orin Nano, LiDAR, VESC. <a href="https://github.com/jeongxhj/error-l2-ss">코드 보기</a></p>
+        <!-- 사진이나 GIF를 넣으려면 images 폴더에 파일을 넣고 아래 줄의 주석 표시를 지우세요
+        <img src="images/testbed.jpg" alt="줄지어 달리는 1/10 스케일 차량들">
+        -->
+      </div>
+    </article>
+
+    <article class="item project">
+      <div class="num">03</div>
+      <div>
+        <h3><span class="todo">TODO 프로젝트 제목</span></h3>
+        <p><span class="todo">TODO 어떤 문제였나요? 무엇을 했나요? 그 결과 무엇이 달라졌나요? (숫자가 있으면 함께)</span></p>
+        <p class="meta"><span class="todo">TODO 사용한 도구</span></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ==================== Experience ==================== -->
+<section class="wrap section" id="experience">
+  <h2>경력</h2>
+  <div>
+    <article class="item">
+      <h3>대학원 연구원, CDSL</h3>
+      <p class="meta">숙명여자대학교, <span class="todo">TODO 시작 연월</span> ~ 현재</p>
+      <ul>
+        <li>수동성을 이용한 차량 군집의 스트링 안정성(string stability) 해석 연구</li>
+        <li>IFAC World Congress 2026에서 제1저자 논문 발표</li>
+        <li>ROS 2 기반 1/10 스케일 자율주행차 구축</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== Publications ==================== -->
+<section class="wrap section" id="publications">
+  <h2>논문</h2>
+  <div>
+    <article class="item">
+      <h3><a href="https://doi.org/10.1007/s12555-026-00226-z">Error-L<sub>2</sub> String Stability of Passive Vehicle Platoons with Multiple-Predecessor-Following Topology</a></h3>
+      <p><b>Hyeonjeong Jeong</b>, Chanhwa Lee, Youngjun Joo</p>
+      <p class="meta">International Journal of Control, Automation, and Systems, 2026</p>
+    </article>
+    <article class="item">
+      <h3>Error-L<sub>2</sub> String Stability of Passive Multi-Agent Systems Depending on Information Flow Topology</h3>
+      <p><b>Hyeonjeong Jeong</b>, Chanhwa Lee, Youngjun Joo</p>
+      <p class="meta">23rd IFAC World Congress, 2026</p>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== Education ==================== -->
+<section class="wrap section" id="education">
+  <h2>학력</h2>
+  <div>
+    <article class="item">
+      <h3>전기공학 석사</h3>
+      <p class="meta">숙명여자대학교, <span class="todo">TODO 기간</span></p>
+    </article>
+    <article class="item">
+      <h3><span class="todo">TODO 학사 전공</span></h3>
+      <p class="meta"><span class="todo">TODO 대학교, 기간</span></p>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== CV: files 폴더에 CV.pdf 를 넣으면 링크가 동작합니다 ==================== -->
+<section class="wrap section" id="cv">
+  <h2>CV</h2>
+  <div>
+    <p><a href="files/CV.pdf">CV 내려받기 (PDF)</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">© 2026 Hyeonjeong Jeong</footer>
+
+<!-- ==================== 군집주행 그림 코드 (내용을 고칠 때는 건드릴 필요 없습니다) ==================== -->
+<script src="assets/js/platoon.js"></script>
+</body>
+</html>

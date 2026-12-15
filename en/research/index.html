@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error-L2 string stability of passive vehicle platoons | Hyeonjeong Jeong</title>
+  <meta name="description" content="Summary of an M.S. thesis on passivity-based string stability of vehicle platoons under multi-predecessor-following topologies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://jeongxhj.github.io/en/research/">
+  <link rel="alternate" hreflang="ko" href="https://jeongxhj.github.io/research/">
+  <link rel="alternate" hreflang="en" href="https://jeongxhj.github.io/en/research/">
+  <link rel="alternate" hreflang="x-default" href="https://jeongxhj.github.io/research/">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+      <div class="wrap">
+      <a class="brand" href="../">Hyeonjeong Jeong</a>
+      <nav class="site-nav" aria-label="On this page">
+        <a href="#problem">Problem</a>
+        <a href="#results">Results</a>
+        <a href="#passivity">Vehicle model</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#hardware">Hardware</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <a href="../../research/" hreflang="ko" lang="ko">KO</a>
+        <a href="./" hreflang="en" class="active" aria-current="true">EN</a>
+      </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="article-head">
+        <p class="eyebrow">M.S. thesis summary</p>
+        <h1>Error-L<sub>2</sub> string stability of passive vehicle platoons</h1>
+        <p class="lead">If every vehicle in a platoon uses the outputs of the m vehicles ahead of it, the inter-vehicle error anywhere downstream is at most 1/m of the first error. This page explains the claim, why it holds, and how it is being checked.</p>
+      </div>
+
+      <section class="section" id="problem">
+        <div class="section-head"><h2>The problem</h2></div>
+        <div class="prose">
+          <p>A platoon is a string of vehicles driving in formation with short gaps. Short gaps make the string fragile: a small disturbance from one vehicle can be amplified as it passes to the vehicles behind it. Preventing that amplification is called <em>string stability</em>.</p>
+          <p>Consider \(N\) identical vehicles with linear dynamics, following a leader whose output \(y_0\) is the reference:</p>
+          <div class="math-block">$$\dot{x}_i = A x_i + B u_i, \qquad y_i = C x_i,$$</div>
+          <div class="math-block">$$e_i := y_{i-1} - y_i, \qquad i = 1, \ldots, N.$$</div>
+          <p>The thesis measures string stability directly on the inter-vehicle errors \(e_i\), under zero initial conditions, in three strengths:</p>
+          <ul>
+            <li><strong>Error-\(L_2\) string stable:</strong> \(\|e_i\|_{L_2} \le \|e_1\|_{L_2}\) for every follower.</li>
+            <li><strong>Semi-strictly:</strong> \(\|e_i\|_{L_2} \le \gamma_i \|e_1\|_{L_2}\) with \(\gamma_i &lt; 1\).</li>
+            <li><strong>Strictly:</strong> \(\|e_i\|_{L_2} \le \|e_{i-1}\|_{L_2}\), so the error never grows from one vehicle to the next.</li>
+          </ul>
+          <p>The question is how the <em>information flow topology</em>, meaning which vehicles each vehicle can hear, decides which of these holds and how small \(\gamma_i\) can be made.</p>
+        </div>
+      </section>
+
+      <section class="section" id="results">
+        <div class="section-head"><h2>Main results</h2></div>
+        <p class="intro">Both results assume each vehicle is a passive system: there is a storage function \(V\) with \(\dot{V} \le u^T y\). Passivity is an input-output property, so the proofs do not depend on the order of the vehicle model.</p>
+        <div class="grid-2">
+          <div class="card theorem">
+            <p class="label">Predecessor-following (PF)</p>
+            <p>Each vehicle uses only the vehicle directly ahead:</p>
+            <div class="math-block">$$u_i = k\,(y_{i-1} - y_i)$$</div>
+            <p>For any gain \(k &gt; 0\) the platoon is strictly error-\(L_2\) string stable:</p>
+            <div class="math-block">$$\|e_i\|_{L_2} \le \|e_{i-1}\|_{L_2}$$</div>
+            <p class="muted">The error does not grow, but nothing forces it to shrink.</p>
+          </div>
+          <div class="card theorem">
+            <p class="label">m-predecessor-following (mPF), 2 ≤ m ≤ N − 1</p>
+            <p>Each vehicle uses up to \(m\) vehicles ahead:</p>
+            <div class="math-block">$$u_i = k \sum_{j=1}^{\min(i,\,m)} (y_{i-j} - y_i)$$</div>
+            <p>For any gain \(k &gt; 0\) the platoon is semi-strictly error-\(L_2\) string stable with</p>
+            <div class="math-block">$$\|e_i\|_{L_2} \le \gamma_i\,\|e_1\|_{L_2}, \qquad \gamma_i \le \frac{1}{m}$$</div>
+            <p class="muted">Each extra predecessor lowers the guaranteed gain.</p>
+          </div>
+        </div>
+        <div class="prose">
+          <h3>Why it works</h3>
+          <p>Take the storage function of the difference between two neighbouring vehicles. Passivity turns its derivative into an inequality in the errors alone, and integrating over time gives an averaging recursion:</p>
+          <div class="math-block">$$\|e_i\|_{L_2}^2 \;\le\; \frac{1}{m} \sum_{l=1}^{m} \|e_{i-l}\|_{L_2}^2 .$$</div>
+          <p>The first \(m\) vehicles all hear the leader directly, which forces \(e_2 = \cdots = e_m = 0\). Error propagation therefore starts only at vehicle \(m+1\), where the recursion gives \(\|e_{m+1}\|_{L_2} \le \tfrac{1}{m}\|e_1\|_{L_2}\). Induction on the recursion carries the same bound to every later vehicle.</p>
+        </div>
+      </section>
+
+      <section class="section" id="passivity">
+        <div class="section-head"><h2>Making a vehicle passive</h2></div>
+        <div class="prose">
+          <p>A standard feedback-linearized longitudinal model, from control input to velocity, is</p>
+          <div class="math-block">$$\mathcal{G}_v(s) = \frac{1}{s(\tau s + 1)},$$</div>
+          <p>where \(\tau\) is the powertrain time constant. Its relative degree is two, so it cannot be passive. Placing a PD compensator in series fixes this:</p>
+          <div class="math-block">$$\tilde{\mathcal{G}}_v(s) = \frac{\alpha s + \beta}{s(\tau s + 1)}, \qquad \text{passive if and only if } \alpha \ge \beta\tau .$$</div>
+          <p>The compensated vehicle is the subsystem the theorems apply to. Because the ratio of consecutive velocity errors equals the ratio of consecutive position errors, the velocity analysis also settles string stability in position.</p>
+        </div>
+      </section>
+
+      <section class="section" id="simulation">
+        <div class="section-head"><h2>Simulation</h2></div>
+        <p class="intro">A platoon of \(N = 20\) vehicles with \(\tau = 0.2\), \(\alpha = 1.4\), \(\beta = 2.6\) and \(k = 0.5\) follows a reference that ramps up, steps up, then steps down. For each \(m\) from 1 to 10, the worst-case ratio \(\gamma_{\max} = \max_i \|e_i\|_{L_2} / \|e_1\|_{L_2}\) is compared with the bound.</p>
+        <div class="grid-2">
+          <div class="card viz-root" data-gamma-chart>
+            <h3>The simulated ratio stays just under the bound</h3>
+            <p class="viz-sub">Worst-case error ratio γ<sub>max</sub> for each number of predecessors m</p>
+            <div class="viz-legend">
+              <span class="item"><i class="key-dot"></i><span>Simulated γ<sub>max</sub></span></span>
+              <span class="item"><i class="key-dash"></i><span>Bound 1/m</span></span>
+            </div>
+            <div class="viz-plot" tabindex="0" role="img" aria-label="Chart of simulated worst-case error ratio against the bound 1/m for m from 1 to 10. Use the left and right arrow keys to read values. The same data is in the table.">
+              <div class="viz-tip" hidden></div>
+            </div>
+          </div>
+          <div class="card">
+            <table class="data-table">
+              <caption>Worst-case error ratio and bound, N = 20</caption>
+              <thead>
+                <tr><th scope="col">m</th><th scope="col">Simulated γ<sub>max</sub></th><th scope="col">Bound 1/m</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1 (PF)</td><td>0.9403</td><td>1.0000</td></tr>
+                <tr><td>2</td><td>0.4838</td><td>0.5000</td></tr>
+                <tr><td>3</td><td>0.3260</td><td>0.3333</td></tr>
+                <tr><td>4</td><td>0.2459</td><td>0.2500</td></tr>
+                <tr><td>5</td><td>0.1974</td><td>0.2000</td></tr>
+                <tr><td>6</td><td>0.1648</td><td>0.1667</td></tr>
+                <tr><td>7</td><td>0.1415</td><td>0.1429</td></tr>
+                <tr><td>8</td><td>0.1240</td><td>0.1250</td></tr>
+                <tr><td>9</td><td>0.1103</td><td>0.1111</td></tr>
+                <tr><td>10</td><td>0.0994</td><td>0.1000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="prose" style="margin-top: 28px;">
+          <p>The ratio is below \(1/m\) in every case and within a few percent of it for \(m \ge 2\), so the bound is close to the best one can state.</p>
+          <!-- TODO: add the velocity-response and error-ratio figures from the thesis here when ready -->
+        </div>
+      </section>
+
+      <section class="section" id="hardware">
+        <div class="section-head">
+          <h2>Hardware validation</h2>
+          <span class="pill">In progress</span>
+        </div>
+        <div class="prose">
+          <!-- TODO: replace with the real experiment description, results, and video -->
+          <p>The same comparison is being run on a platoon of five RC cars. Results, the system layout, and video will be posted here.</p>
+        </div>
+      </section>
+
+      <section class="section" id="extension">
+        <div class="section-head"><h2>Beyond passive vehicles</h2></div>
+        <div class="prose">
+          <p>Passivity only admits systems of relative degree zero or one. The thesis therefore extends the analysis to <em>passivity-short</em> subsystems, which satisfy the relaxed inequality</p>
+          <div class="math-block">$$\dot{V} \le u^T y + \frac{\varepsilon}{2}\|u\|^2, \qquad \varepsilon &gt; 0,$$</div>
+          <p>and cover a much wider class of vehicle dynamics, including non-minimum-phase systems.</p>
+          <p style="margin-top: 28px;"><a href="../">← Back to the main page</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <span>© 2026 Hyeonjeong Jeong</span>
+      <a href="../">Main page</a>
+    </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }] });"></script>
+  <script src="../../assets/js/gamma-chart.js"></script>
+</body>
+</html>

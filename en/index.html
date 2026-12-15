@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyeonjeong Jeong</title>
+<meta name="description" content="Hyeonjeong Jeong, graduate researcher in vehicle platooning control at Sookmyung Women's University.">
+<link rel="canonical" href="https://jeongxhj.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://jeongxhj.github.io/">
+<link rel="alternate" hreflang="en" href="https://jeongxhj.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://jeongxhj.github.io/">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!--
+  영어 페이지입니다. 한국어 페이지는 ../index.html 이고, 내용을 고칠 때는 두 파일을 함께 고치세요.
+  1. 화면에서 노란색으로 보이는 곳이 아직 채워야 할 곳입니다.
+  2. 파일에서 TODO 를 검색해 내용을 바꾸고, 감싸고 있는 <span class="todo"> 와 </span> 를 지우세요.
+  3. 색과 모양은 assets/css/main.css 에서 고칩니다 (두 언어 공용).
+-->
+
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+
+<body>
+
+<!-- ==================== 메뉴 ==================== -->
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="#top">Hyeonjeong Jeong</a>
+    <nav class="menu" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a class="only-wide" href="#cv">CV</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <a href="../" hreflang="ko" lang="ko">KO</a>
+      <a href="./" hreflang="en" class="active" aria-current="true">EN</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ==================== 첫 화면: 이름, 한 줄 소개, 링크, 사진 ==================== -->
+<div class="wrap hero">
+  <div>
+    <h1>Hyeonjeong Jeong</h1>
+    <p class="lead">I study how to keep a line of automated cars steady when the one in front speeds up or slows down.</p>
+    <p class="role">Graduate researcher, Department of Electrical Engineering, Sookmyung Women's University</p>
+    <div class="links">
+      <a href="mailto:jeongxhj@gmail.com">E-mail</a>
+      <a href="https://github.com/jeongxhj">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=gMxK8mYAAAAJ&hl=ko">Google Scholar</a>
+      <a href="../files/CV.pdf">CV</a>
+    </div>
+  </div>
+  <!-- 사진: images 폴더에 profile.jpg 를 넣으면 자동으로 나타납니다 (세로 4:5 비율 권장) -->
+  <div class="photo">
+    <img src="../images/profile.jpg" alt="Portrait of Hyeonjeong Jeong"
+         onerror="this.outerHTML='&lt;span class=todo&gt;TODO&lt;br&gt;images/profile.jpg&lt;/span&gt;'">
+  </div>
+</div>
+
+<!-- ==================== 군집주행 그림 (빼고 싶으면 이 figure 전체와 맨 아래 script 를 지우세요) ==================== -->
+<figure class="wrap platoon">
+  <div class="platoon-head">
+    <h2>Listening to more cars ahead leaves less error at the back</h2>
+    <fieldset class="pick" aria-label="Number of cars ahead that each car listens to">
+      <span>Each car hears</span>
+      <button type="button" data-m="1">1</button>
+      <button type="button" data-m="2">2</button>
+      <button type="button" data-m="3">3</button>
+      <span>ahead</span>
+    </fieldset>
+  </div>
+  <div id="plot"></div>
+  <figcaption>
+    <output id="readout"></output>
+    Bars show the size (L<sub>2</sub> norm) of each car's tracking error relative to car 1, for ten identical cars simulated in your browser. Select a car to see whose data it uses.
+  </figcaption>
+</figure>
+
+<!-- ==================== About ==================== -->
+<section class="wrap section" id="about">
+  <h2>About</h2>
+  <div>
+    <p>When cars drive close together as a platoon, a small error at the front can grow as it passes from car to car. My research asks what each car needs to know about the others so that the error shrinks instead.</p>
+    <p>I work mainly with passivity theory, which gives guarantees that do not depend on the number of cars. I check the results in simulation and am preparing experiments on 1/10-scale vehicles.</p>
+    <p class="skills">Python, ROS 2, Linux, LaTeX, <span class="todo">TODO other tools</span></p>
+  </div>
+</section>
+
+<!-- ==================== Projects ====================
+     프로젝트를 추가하려면 <article class="item project"> 부터 </article> 까지 복사해서 붙이고 번호를 바꾸세요. -->
+<section class="wrap section" id="projects">
+  <h2>Projects</h2>
+  <div>
+
+    <article class="item project">
+      <div class="num">01</div>
+      <div>
+        <h3>Error attenuation with multiple predecessors</h3>
+        <p>Proved that when each car uses data from <i>m</i> cars ahead, the tracking error of every following car stays within 1/<i>m</i> of the first car's. My earlier result covered one, two and three cars ahead. This one holds for any number.</p>
+        <p class="meta">Passivity theory, Python simulation. <a href="https://doi.org/10.1007/s12555-026-00226-z">Read the paper</a></p>
+      </div>
+    </article>
+
+    <article class="item project">
+      <div class="num">02</div>
+      <div>
+        <h3>1/10-scale platoon testbed</h3>
+        <p>Adapting the open-source ForzaETH race stack so that small autonomous cars can follow one another as a platoon, to test the theory on real hardware. In progress.</p>
+        <p class="meta">ROS 2 Humble, Jetson Orin Nano, LiDAR, VESC. <a href="https://github.com/jeongxhj/error-l2-ss">See the code</a></p>
+        <!-- 사진이나 GIF를 넣으려면 images 폴더에 파일을 넣고 아래 줄의 주석 표시를 지우세요
+        <img src="../images/testbed.jpg" alt="1/10-scale cars driving in a line">
+        -->
+      </div>
+    </article>
+
+    <article class="item project">
+      <div class="num">03</div>
+      <div>
+        <h3><span class="todo">TODO project title</span></h3>
+        <p><span class="todo">TODO What was the problem? What did you do? What changed as a result, with a number if you have one?</span></p>
+        <p class="meta"><span class="todo">TODO tools</span></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ==================== Experience ==================== -->
+<section class="wrap section" id="experience">
+  <h2>Experience</h2>
+  <div>
+    <article class="item">
+      <h3>Graduate researcher, CDSL</h3>
+      <p class="meta">Sookmyung Women's University, <span class="todo">TODO start date</span> to present</p>
+      <ul>
+        <li>Develop string stability analysis for vehicle platoons using passivity.</li>
+        <li>Presented a first-author paper at the IFAC World Congress 2026.</li>
+        <li>Set up 1/10-scale autonomous cars running ROS 2.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== Publications ==================== -->
+<section class="wrap section" id="publications">
+  <h2>Publications</h2>
+  <div>
+    <article class="item">
+      <h3><a href="https://doi.org/10.1007/s12555-026-00226-z">Error-L<sub>2</sub> String Stability of Passive Vehicle Platoons with Multiple-Predecessor-Following Topology</a></h3>
+      <p><b>Hyeonjeong Jeong</b>, Chanhwa Lee, Youngjun Joo</p>
+      <p class="meta">International Journal of Control, Automation, and Systems, 2026</p>
+    </article>
+    <article class="item">
+      <h3>Error-L<sub>2</sub> String Stability of Passive Multi-Agent Systems Depending on Information Flow Topology</h3>
+      <p><b>Hyeonjeong Jeong</b>, Chanhwa Lee, Youngjun Joo</p>
+      <p class="meta">23rd IFAC World Congress, 2026</p>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== Education ==================== -->
+<section class="wrap section" id="education">
+  <h2>Education</h2>
+  <div>
+    <article class="item">
+      <h3>M.S. in Electrical Engineering</h3>
+      <p class="meta">Sookmyung Women's University, <span class="todo">TODO years</span></p>
+    </article>
+    <article class="item">
+      <h3><span class="todo">TODO B.S. in ...</span></h3>
+      <p class="meta"><span class="todo">TODO university, years</span></p>
+    </article>
+  </div>
+</section>
+
+<!-- ==================== CV: files 폴더에 CV.pdf 를 넣으면 링크가 동작합니다 ==================== -->
+<section class="wrap section" id="cv">
+  <h2>CV</h2>
+  <div>
+    <p><a href="../files/CV.pdf">Download my CV (PDF)</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">© 2026 Hyeonjeong Jeong</footer>
+
+<!-- ==================== 군집주행 그림 코드 (내용을 고칠 때는 건드릴 필요 없습니다) ==================== -->
+<script src="../assets/js/platoon.js"></script>
+</body>
+</html>

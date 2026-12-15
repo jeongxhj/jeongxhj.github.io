@@ -1,0 +1,180 @@
+/* Styles for research/index.html and en/research/index.html. The main pages use
+   assets/css/main.css; the colors and font here are kept in step with it. */
+
+:root {
+  --ink: #14212b;       /* headings */
+  --text: #35444f;      /* body */
+  --muted: #5f6e79;     /* captions, labels */
+  --line: #d9e0e5;      /* dividers */
+  --line-strong: #a9b6bf;
+  --accent: #00727a;    /* links, chart marks */
+  --surface: #ffffff;
+  --page: 1040px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font: 400 18px/1.6 Overpass, "Noto Sans KR", system-ui, sans-serif;
+}
+
+h1, h2, h3 { color: var(--ink); line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0 0 14px; }
+p:last-child { margin-bottom: 0; }
+sub { font-size: 0.7em; line-height: 0; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 60px; gap: 24px; }
+.site-header a { color: var(--ink); text-decoration: none; }
+.site-header a:hover { color: var(--accent); }
+.site-header .brand { font-weight: 800; }
+.site-nav { display: flex; gap: 26px; font-size: 16px; margin-left: auto; }
+
+/* ---------- Language switch (KO / EN) ---------- */
+.lang-switch { display: inline-flex; gap: 2px; }
+.lang-switch a { padding: 2px 7px; border-radius: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); }
+.lang-switch a.active { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+
+/* ---------- Title block ---------- */
+.article-head { padding-top: 64px; padding-bottom: 56px; }
+.eyebrow { color: var(--muted); font-size: 16px; margin-bottom: 12px; }
+.article-head h1 { font-size: clamp(34px, 5.5vw, 52px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; max-width: 18em; }
+.article-head .lead { font-size: 22px; line-height: 1.45; color: var(--ink); margin-top: 22px; max-width: 40ch; }
+
+/* ---------- Sections ---------- */
+.section { border-top: 1px solid var(--line); padding-top: 48px; padding-bottom: 56px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 18px; }
+.section h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+.section h3 { font-size: 21px; font-weight: 600; margin-bottom: 8px; }
+.section .intro { max-width: 68ch; margin-bottom: 28px; }
+.prose { max-width: 68ch; }
+.prose h3 { margin-top: 32px; }
+.prose ul { margin: 0 0 14px; padding-left: 20px; }
+.prose li + li { margin-top: 4px; }
+.muted { color: var(--muted); }
+
+.grid-2 { display: grid; gap: 24px; margin-bottom: 28px; }
+@media (min-width: 820px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  min-width: 0;
+}
+.theorem { border-left: 3px solid var(--accent); }
+.theorem .label { color: var(--muted); font-size: 16px; margin-bottom: 8px; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1;
+  padding: 6px 12px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+.math-block { overflow-x: auto; overflow-y: hidden; padding-block: 4px; }
+.katex { font-size: 1.05em; color: var(--ink); }
+
+/* ---------- Data table ---------- */
+.data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 16px; }
+.data-table caption { text-align: left; font-size: 15px; color: var(--muted); padding-bottom: 10px; }
+.data-table th,
+.data-table td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+.data-table th { font-weight: 600; color: var(--muted); font-size: 15px; }
+.data-table th:first-child,
+.data-table td:first-child { text-align: left; }
+.data-table tr:last-child td { border-bottom: 0; }
+
+/* ---------- Chart ---------- */
+.viz-root h3 { font-size: 19px; margin-bottom: 4px; }
+.viz-sub { font-size: 15px; color: var(--muted); margin-bottom: 14px; }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+.viz-legend .item { display: inline-flex; align-items: center; gap: 8px; }
+.key-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.key-dash { width: 18px; border-top: 1.5px dashed var(--ink); }
+.viz-plot { position: relative; outline: none; }
+.viz-plot:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.viz-plot svg { display: block; width: 100%; }
+.viz-plot text { font-family: Overpass, system-ui, sans-serif; font-size: 14px; fill: var(--muted); }
+.viz-plot .tick { font-variant-numeric: tabular-nums; }
+.viz-plot .grid { stroke: var(--line); stroke-width: 1; }
+.viz-plot .axis { stroke: var(--line-strong); stroke-width: 1; }
+.viz-plot .cross { stroke: var(--line-strong); stroke-width: 1; }
+.viz-plot .bound { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.viz-plot .bound-label { fill: var(--ink); }
+.viz-plot .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.viz-tip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(20, 33, 43, 0.12);
+}
+.viz-tip[hidden] { display: none; }
+.viz-tip .t { color: var(--muted); margin-bottom: 2px; }
+.viz-tip .row { display: flex; align-items: center; gap: 8px; }
+.viz-tip .v { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.viz-tip .n { color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+  padding-bottom: 48px;
+  color: var(--muted);
+  font-size: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  .wrap { padding: 0 20px; }
+  html { scroll-padding-top: 100px; }
+  .site-header .wrap { flex-wrap: wrap; gap: 0 24px; padding-top: 8px; padding-bottom: 8px; }
+  .site-nav { order: 1; width: 100%; margin-top: 6px; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .article-head { padding-top: 40px; padding-bottom: 44px; }
+  .article-head .lead { font-size: 20px; }
+  .section { padding-top: 36px; padding-bottom: 44px; }
+  .card { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Korean pages: do not break lines inside a word */
+:lang(ko) { word-break: keep-all; }
